@@ -1,0 +1,62 @@
+# AI Mini Apps
+
+A growing collection of small, free, open-source AI web apps for small businesses. Each app runs entirely in the browser, uses free AI APIs, and is deployed on Cloudflare Pages.
+
+**Live site:** https://ai-mini-apps.pages.dev
+
+## Apps
+
+| App | What it does | Status |
+|---|---|---|
+| [Business FAQ Chatbot](apps/faq-chatbot/) | Paste a business's details and get an AI assistant that answers customer questions using only that info (English, Hindi, Hinglish). | ✅ Live |
+| Google Review Reply Writer | Polite, on-brand replies to customer reviews. | 🔜 Planned |
+| AI Invoice & Quote Maker | Plain-words job description to a printable GST-ready quote. | 🔜 Planned |
+| Social Post Generator | One offer to captions for Instagram, WhatsApp Status and Google Business. | 🔜 Planned |
+| Resume vs Job Matcher | Match score, missing keywords and a rewritten summary. | 🔜 Planned |
+
+New apps are added every few days.
+
+## Tech
+
+- Plain HTML, CSS and JavaScript (ES modules). No framework, no build step.
+- AI: [Google Gemini API](https://ai.google.dev/) free tier, called straight from the browser.
+- Hosting: [Cloudflare Pages](https://pages.cloudflare.com/), auto-deployed on every push to `main`.
+
+### Bring your own key
+
+The apps don't have a backend, so nobody's API key is stored on a server. Each visitor pastes their own free Gemini key (get one at [aistudio.google.com/apikey](https://aistudio.google.com/apikey)). It is kept in that browser's `localStorage` and is sent only to Google.
+
+## Project structure
+
+```
+index.html          Home page listing all apps
+apps.js             App catalogue (name, description, status)
+assets/style.css    Shared design system
+assets/gemini.js    Shared Gemini API helper (key storage, model list, generate)
+apps/<slug>/        One folder per app
+_headers            Cloudflare Pages security headers
+```
+
+## Run locally
+
+```bash
+git clone https://github.com/ansari8110/ai-mini-apps.git
+cd ai-mini-apps
+python3 -m http.server 8080
+# open http://localhost:8080
+```
+
+## Deploy your own copy on Cloudflare Pages
+
+1. Fork this repo.
+2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
+3. Framework preset: **None**. Build command: *(leave empty)*. Build output directory: `/`.
+4. Save and deploy. Every push to `main` redeploys automatically.
+
+## Hire me
+
+I build websites, web apps and AI automations for small businesses. If you'd like one of these apps customised for your business, open an issue or contact me through my GitHub profile.
+
+## License
+
+MIT

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Business FAQ Chatbot · AI Mini Apps</title>
+  <meta name="description" content="Turn any small business's details into an AI assistant that answers customer questions. Free, runs in your browser with your own Gemini key." />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="./chatbot.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../">AI Mini <span>Apps</span></a>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="shareBtn" type="button">Share link</button>
+      <button class="btn" id="settingsBtn" type="button">Settings</button>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card profile">
+      <h1>Business FAQ Chatbot</h1>
+      <p class="muted small">Fill in your business details. The assistant answers customers using <strong>only</strong> this info, and it says so when it doesn't know.</p>
+
+      <label for="preset">Start from an example</label>
+      <select id="preset">
+        <option value="">Choose an example…</option>
+        <option value="restaurant">Restaurant</option>
+        <option value="clinic">Dental clinic</option>
+        <option value="salon">Hair salon</option>
+        <option value="coaching">Coaching institute</option>
+      </select>
+
+      <label for="bizName">Business name</label>
+      <input id="bizName" maxlength="80" placeholder="e.g. Spice Garden Restaurant" />
+
+      <label for="bizInfo">Business info (hours, services, prices, location, policies…)</label>
+      <textarea id="bizInfo" rows="12" maxlength="8000" placeholder="Paste anything a customer might ask about."></textarea>
+
+      <div class="row">
+        <div>
+          <label for="tone">Tone</label>
+          <select id="tone">
+            <option value="friendly">Friendly</option>
+            <option value="professional">Professional</option>
+            <option value="short">Short and direct</option>
+          </select>
+        </div>
+        <div>
+          <label for="lang">Reply language</label>
+          <select id="lang">
+            <option value="same">Same as the customer</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Hinglish">Hinglish</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="contact">Fallback contact (shown when the bot doesn't know)</label>
+      <input id="contact" maxlength="120" placeholder="e.g. WhatsApp +91 90000 00000" />
+
+      <p class="small muted counter" id="counter">0 / 8000 characters</p>
+    </section>
+
+    <section class="card chat">
+      <div class="chat-head">
+        <div class="avatar" id="avatar">AI</div>
+        <div>
+          <div class="chat-title" id="chatTitle">Your business assistant</div>
+          <div class="small muted" id="chatStatus">Online</div>
+        </div>
+        <button class="btn btn-ghost small" id="clearBtn" type="button">Clear chat</button>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="chips" id="chips"></div>
+
+      <form class="composer" id="composer">
+        <input id="input" autocomplete="off" maxlength="1000" placeholder="Ask like a customer would…" />
+        <button class="btn btn-primary" id="sendBtn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" id="settingsForm">
+      <h2>Settings</h2>
+      <p class="small muted">This app uses Google's free Gemini API. Get a free key at
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.
+        Your key is stored only in this browser and is sent only to Google.</p>
+      <label for="apiKey">Gemini API key</label>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="AIza…" />
+      <label for="model">Model</label>
+      <div class="row-inline">
+        <select id="model"><option value="">Auto (fastest free model)</option></select>
+        <button class="btn" type="button" id="loadModels">Load</button>
+      </div>
+      <p class="small" id="settingsMsg"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit">Close</button>
+        <button class="btn btn-primary" id="saveSettings" type="button">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer>Part of <a href="../../">AI Mini Apps</a> · Open source on GitHub</footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

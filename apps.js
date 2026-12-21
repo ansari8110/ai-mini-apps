@@ -1,0 +1,50 @@
+// The app catalogue shown on the home page.
+// To publish a new app: build it in /apps/<slug>/, then flip its status to "live".
+export const APPS = [
+  {
+    slug: "faq-chatbot",
+    name: "Business FAQ Chatbot",
+    icon: "💬",
+    path: "./apps/faq-chatbot/",
+    description: "Paste a business's details and get an AI assistant that answers customer questions using only that info, in English, Hindi or Hinglish.",
+    tags: ["Gemini API", "Chatbot", "Vanilla JS"],
+    status: "live",
+    added: "2026-12-21",
+  },
+  {
+    slug: "review-reply",
+    name: "Google Review Reply Writer",
+    icon: "⭐",
+    path: "./apps/review-reply/",
+    description: "Paste a customer review and get a polite, on-brand reply in seconds. Handles angry reviews too.",
+    tags: ["Gemini API", "Marketing"],
+    status: "planned",
+  },
+  {
+    slug: "invoice-maker",
+    name: "AI Invoice & Quote Maker",
+    icon: "🧾",
+    path: "./apps/invoice-maker/",
+    description: "Describe the job in plain words and get a clean GST-ready quote or invoice you can print to PDF.",
+    tags: ["Gemini API", "PDF", "Business"],
+    status: "planned",
+  },
+  {
+    slug: "social-post",
+    name: "Social Post Generator",
+    icon: "📣",
+    path: "./apps/social-post/",
+    description: "Turn one offer or update into ready-to-post captions for Instagram, WhatsApp Status and Google Business.",
+    tags: ["Gemini API", "Marketing"],
+    status: "planned",
+  },
+  {
+    slug: "resume-matcher",
+    name: "Resume vs Job Matcher",
+    icon: "📄",
+    path: "./apps/resume-matcher/",
+    description: "Compare a resume with a job post, get a match score, missing keywords and a rewritten summary.",
+    tags: ["Gemini API", "Careers"],
+    status: "planned",
+  },
+];

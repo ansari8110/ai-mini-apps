@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Mini Apps · Small AI tools for small businesses</title>
+  <meta name="description" content="A growing collection of free, open-source AI web apps for small businesses, built with free AI APIs and deployed on Cloudflare Pages." />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <style>
+    .hero { padding: 56px 0 28px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 12px 0; }
+    .hero p { max-width: 640px; font-size: 17px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 24px; }
+    .app-card { display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, transform .15s; color: var(--text); }
+    .app-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .app-card .icon { font-size: 30px; }
+    .app-card h3 { margin: 0; font-size: 18px; }
+    .app-card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .app-card.soon { opacity: .55; pointer-events: none; }
+    .section-title { margin-top: 48px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">AI Mini <span>Apps</span></a>
+    <a class="btn" id="ghLink" href="https://github.com/ansari8110/ai-mini-apps" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="tag green">Free · Open source · New apps every few days</span>
+      <h1>Small AI tools that solve real problems for small businesses</h1>
+      <p class="muted">Each app runs in your browser with free AI APIs. Try them live, read the code, and if you want one customised for your business, get in touch.</p>
+    </section>
+
+    <h2 class="section-title">Live apps</h2>
+    <div class="grid" id="liveApps"></div>
+
+    <h2 class="section-title">Coming next</h2>
+    <div class="grid" id="soonApps"></div>
+  </main>
+
+  <footer>Built by Ansari · Need a custom AI tool or website for your business? Reach out on GitHub.</footer>
+
+  <script type="module">
+    import { APPS } from "./apps.js";
+    const render = (list, el, soon) => {
+      el.replaceChildren(...list.map((app) => {
+        const a = document.createElement(soon ? "div" : "a");
+        a.className = "card app-card" + (soon ? " soon" : "");
+        if (!soon) a.href = app.path;
+        const icon = document.createElement("div"); icon.className = "icon"; icon.textContent = app.icon;
+        const h = document.createElement("h3"); h.textContent = app.name;
+        const p = document.createElement("p"); p.textContent = app.description;
+        const tags = document.createElement("div"); tags.className = "tags";
+        app.tags.forEach((t) => { const s = document.createElement("span"); s.className = "tag"; s.textContent = t; tags.appendChild(s); });
+        a.append(icon, h, p, tags);
+        return a;
+      }));
+    };
+    render(APPS.filter((a) => a.status === "live"), document.getElementById("liveApps"), false);
+    render(APPS.filter((a) => a.status === "planned"), document.getElementById("soonApps"), true);
+  </script>
+</body>
+</html>

@@ -56,7 +56,8 @@ export async function listModels() {
 }
 
 // history: [{ role: "user" | "model", text: string }]
-export async function generate({ system, history, temperature = 0.4 }) {
+// json: true asks the model to return a JSON document (parse it yourself).
+export async function generate({ system, history, temperature = 0.4, json = false }) {
   let model = getModel();
   if (!model) {
     const models = await listModels();
@@ -66,7 +67,7 @@ export async function generate({ system, history, temperature = 0.4 }) {
   }
   const body = {
     contents: history.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-    generationConfig: { temperature },
+    generationConfig: { temperature, ...(json ? { responseMimeType: "application/json" } : {}) },
   };
   if (system) body.systemInstruction = { parts: [{ text: system }] };
   const data = await request(`models/${encodeURIComponent(model)}:generateContent`, {

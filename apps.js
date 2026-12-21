@@ -16,9 +16,10 @@ export const APPS = [
     name: "Google Review Reply Writer",
     icon: "⭐",
     path: "./apps/review-reply/",
-    description: "Paste a customer review and get a polite, on-brand reply in seconds. Handles angry reviews too.",
-    tags: ["Gemini API", "Marketing"],
-    status: "planned",
+    description: "Paste a customer review and get three polite, on-brand replies in seconds, plus a quick read of what the customer is unhappy about.",
+    tags: ["Gemini API", "JSON output", "Marketing"],
+    status: "live",
+    added: "2026-12-21",
   },
   {
     slug: "invoice-maker",

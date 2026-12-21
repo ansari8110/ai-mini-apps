@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Review Reply Writer · AI Mini Apps</title>
+  <meta name="description" content="Paste a customer review and get three polite, on-brand replies in seconds, plus a quick read of what the customer is unhappy about." />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="./review.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../">AI Mini <span>Apps</span></a>
+    <button class="btn" id="settingsBtn" type="button">Settings</button>
+  </header>
+
+  <main class="container layout">
+    <section class="card">
+      <h1>Review Reply Writer</h1>
+      <p class="muted small">Paste a Google, Zomato or Justdial review. Get three ready-to-post replies that thank happy customers and calm down unhappy ones.</p>
+
+      <div class="samples">
+        <span class="small muted">Try a sample:</span>
+        <button class="chip" type="button" data-sample="happy">⭐⭐⭐⭐⭐ Happy</button>
+        <button class="chip" type="button" data-sample="mixed">⭐⭐⭐ Mixed</button>
+        <button class="chip" type="button" data-sample="angry">⭐ Angry</button>
+        <button class="chip" type="button" data-sample="hinglish">Hinglish</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="bizName">Business name</label>
+          <input id="bizName" maxlength="80" placeholder="e.g. Spice Garden" />
+        </div>
+        <div>
+          <label for="bizType">Business type</label>
+          <input id="bizType" maxlength="60" placeholder="e.g. restaurant, salon, clinic" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="reviewer">Reviewer name (optional)</label>
+          <input id="reviewer" maxlength="60" placeholder="e.g. Priya S." />
+        </div>
+        <div>
+          <label>Star rating</label>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Star rating"></div>
+        </div>
+      </div>
+
+      <label for="review">Customer review</label>
+      <textarea id="review" rows="6" maxlength="3000" placeholder="Paste the review here…"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="tone">Tone</label>
+          <select id="tone">
+            <option value="warm">Warm and personal</option>
+            <option value="professional">Professional</option>
+            <option value="apologetic">Extra apologetic</option>
+          </select>
+        </div>
+        <div>
+          <label for="length">Length</label>
+          <select id="length">
+            <option value="short">Short (2-3 lines)</option>
+            <option value="medium">Medium (4-6 lines)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="lang">Reply language</label>
+          <select id="lang">
+            <option value="same">Same as the review</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Hinglish">Hinglish</option>
+          </select>
+        </div>
+        <div>
+          <label for="signoff">Sign off as (optional)</label>
+          <input id="signoff" maxlength="60" placeholder="e.g. Rahul, Owner" />
+        </div>
+      </div>
+
+      <label for="contact">Contact for unhappy customers (optional)</label>
+      <input id="contact" maxlength="120" placeholder="e.g. call us on 90000 11111" />
+
+      <button class="btn btn-primary wide" id="generateBtn" type="button">Write replies</button>
+    </section>
+
+    <section class="results">
+      <div class="card insight" id="insight" hidden>
+        <div class="insight-head">
+          <span class="tag" id="sentiment"></span>
+          <span class="small muted" id="summary"></span>
+        </div>
+        <ul class="issues" id="issues"></ul>
+      </div>
+
+      <div id="replies" class="replies">
+        <div class="card empty">
+          <div class="empty-icon">⭐</div>
+          <p>Your replies will appear here.</p>
+          <p class="small muted">Tip: replying to every review, good or bad, helps your Google ranking and shows new customers you care.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <footer>Part of <a href="../../">AI Mini Apps</a> · <a href="https://github.com/ansari8110/ai-mini-apps" target="_blank" rel="noopener">Open source on GitHub</a></footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

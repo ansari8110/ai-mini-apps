@@ -9,7 +9,7 @@ A growing collection of small, free, open-source AI web apps for small businesse
 | App | What it does | Status |
 |---|---|---|
 | [Business FAQ Chatbot](apps/faq-chatbot/) | Paste a business's details and get an AI assistant that answers customer questions using only that info (English, Hindi, Hinglish). | ✅ Live |
-| Google Review Reply Writer | Polite, on-brand replies to customer reviews. | 🔜 Planned |
+| [Google Review Reply Writer](apps/review-reply/) | Three ready-to-post replies to any customer review, plus sentiment and the issues raised. Handles Hinglish. | ✅ Live |
 | AI Invoice & Quote Maker | Plain-words job description to a printable GST-ready quote. | 🔜 Planned |
 | Social Post Generator | One offer to captions for Instagram, WhatsApp Status and Google Business. | 🔜 Planned |
 | Resume vs Job Matcher | Match score, missing keywords and a rewritten summary. | 🔜 Planned |
@@ -32,7 +32,8 @@ The apps don't have a backend, so nobody's API key is stored on a server. Each v
 index.html          Home page listing all apps
 apps.js             App catalogue (name, description, status)
 assets/style.css    Shared design system
-assets/gemini.js    Shared Gemini API helper (key storage, model list, generate)
+assets/gemini.js    Shared Gemini API helper (key storage, model list, generate, JSON mode)
+assets/settings.js  Shared Settings dialog (API key + model picker)
 apps/<slug>/        One folder per app
 _headers            Cloudflare Pages security headers
 ```

@@ -2,7 +2,26 @@
 
 A growing collection of small, free, open-source AI web apps for small businesses. Each app runs entirely in the browser, uses free AI APIs, and is deployed on Cloudflare Pages.
 
-**Live site:** https://ai-mini-apps.pages.dev
+### ▶️ [Try it live: ai-mini-apps.pages.dev](https://ai-mini-apps.pages.dev)
+
+[![AI Mini Apps home page](docs/screenshots/home.jpg)](https://ai-mini-apps.pages.dev)
+
+| Business FAQ Chatbot | Review Reply Writer |
+|---|---|
+| ![Chatbot set up for a sample restaurant](docs/screenshots/faq-chatbot.jpg) | ![Review reply form with a sample three star review](docs/screenshots/review-reply.jpg) |
+
+## The problem it solves
+
+Small shops answer the same questions all day and leave customer reviews without a reply, because they have no time and no budget for software.
+These apps do both jobs with a free AI key, no account on this site and no monthly fee.
+
+## Engineering highlights
+
+- **Answers stay on facts.** The chatbot is told to use only the business's own details, and to say it isn't sure and share a contact when the answer isn't there.
+- **Structured AI output.** The review tool asks the model for JSON, then checks and cleans it before showing sentiment, issues and three replies.
+- **Prompt-injection rules** tell the model to ignore instructions hidden in customer messages and reviews.
+- **No server to hack or pay for.** The visitor's key stays in their browser, and a strict Content Security Policy only allows calls to Google's API.
+- **Shareable setup.** A chatbot's business details can be shared as a link, which never includes the API key.
 
 ## Apps
 
@@ -56,7 +75,7 @@ python3 -m http.server 8080
 
 ## Hire me
 
-I build websites, web apps and AI automations for small businesses. If you'd like one of these apps customised for your business, open an issue or contact me through my GitHub profile.
+I'm **Mohd Faisal Ansari** ([@ansari8110](https://github.com/ansari8110)), a full-stack and mobile developer in Jaipur, India, open to full-time roles and freelance work. I build websites, web apps and AI automations for small businesses. If you'd like one of these apps customised for your business, open an issue or contact me through my GitHub profile.
 
 ## License
 

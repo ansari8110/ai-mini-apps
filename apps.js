@@ -26,9 +26,10 @@ export const APPS = [
     name: "AI Invoice & Quote Maker",
     icon: "🧾",
     path: "./apps/invoice-maker/",
-    description: "Describe the job in plain words and get a clean GST-ready quote or invoice you can print to PDF.",
-    tags: ["Gemini API", "PDF", "Business"],
-    status: "planned",
+    description: "Describe the job in plain words and get a clean GST-ready quote or invoice. The app does the maths, CGST/SGST/IGST and amount in words. Print or save as PDF.",
+    tags: ["Gemini API", "GST", "Print to PDF"],
+    status: "live",
+    added: "2026-12-22",
   },
   {
     slug: "social-post",

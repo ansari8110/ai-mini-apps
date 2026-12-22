@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Invoice &amp; Quote Maker · AI Mini Apps</title>
+  <meta name="description" content="Describe a job in plain words and get a clean, GST-ready quote or invoice you can edit and print to PDF. Free, runs in your browser." />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="./invoice.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="../../">AI Mini <span>Apps</span></a>
+    <div class="topbar-actions">
+      <button class="btn" id="settingsBtn" type="button">Settings</button>
+      <button class="btn btn-primary" id="printBtn" type="button">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card form no-print">
+      <h1>Invoice &amp; Quote Maker</h1>
+      <p class="muted small">Describe the job like you'd tell a friend. AI turns it into line items, and the app does all the maths and GST. Edit anything, then print or save as PDF.</p>
+
+      <div class="seg" role="tablist" aria-label="Document type">
+        <button type="button" class="seg-btn active" data-doc="quote" role="tab" aria-selected="true">Quotation</button>
+        <button type="button" class="seg-btn" data-doc="invoice" role="tab" aria-selected="false">Tax Invoice</button>
+      </div>
+
+      <details open>
+        <summary>Your business</summary>
+        <label for="fromName">Business name</label>
+        <input id="fromName" data-save maxlength="80" />
+        <label for="fromAddress">Address</label>
+        <textarea id="fromAddress" data-save rows="2" maxlength="200"></textarea>
+        <div class="row">
+          <div><label for="fromPhone">Phone</label><input id="fromPhone" data-save maxlength="30" /></div>
+          <div><label for="fromEmail">Email</label><input id="fromEmail" data-save maxlength="80" /></div>
+        </div>
+        <div class="row">
+          <div><label for="fromGstin">GSTIN (optional)</label><input id="fromGstin" data-save maxlength="15" placeholder="22AAAAA0000A1Z5" /></div>
+          <div><label for="fromUpi">UPI ID (optional)</label><input id="fromUpi" data-save maxlength="60" placeholder="name@bank" /></div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Client</summary>
+        <label for="toName">Client name</label>
+        <input id="toName" maxlength="80" />
+        <label for="toAddress">Client address / details</label>
+        <textarea id="toAddress" rows="2" maxlength="200"></textarea>
+        <div class="row">
+          <div><label for="toGstin">Client GSTIN (optional)</label><input id="toGstin" maxlength="15" /></div>
+          <div><label for="docDate">Date</label><input id="docDate" type="date" /></div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Tax</summary>
+        <div class="row">
+          <div>
+            <label for="gstRate">GST rate</label>
+            <select id="gstRate" data-save>
+              <option value="0">No GST (0%)</option>
+              <option value="5">5%</option>
+              <option value="12">12%</option>
+              <option value="18" selected>18%</option>
+              <option value="28">28%</option>
+            </select>
+          </div>
+          <div>
+            <label for="supply">Supply</label>
+            <select id="supply" data-save>
+              <option value="intra">Same state (CGST + SGST)</option>
+              <option value="inter">Other state (IGST)</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <label for="brief">Describe the job</label>
+      <div class="samples">
+        <button class="chip" type="button" data-sample="website">Website project</button>
+        <button class="chip" type="button" data-sample="ac">AC service</button>
+        <button class="chip" type="button" data-sample="photo">Wedding shoot</button>
+      </div>
+      <textarea id="brief" rows="5" maxlength="2000" placeholder="e.g. 5 page website for a bakery with WhatsApp ordering, 25k. Domain + hosting for 1 year 3500. Logo design 2000."></textarea>
+      <button class="btn btn-primary wide" id="aiBtn" type="button">✨ Create line items with AI</button>
+      <p class="small muted center">No AI key? Just add rows in the table yourself.</p>
+    </section>
+
+    <section class="doc-wrap">
+      <article class="doc" id="doc">
+        <header class="doc-head">
+          <div>
+            <div class="doc-from" id="vFromName">Your Business</div>
+            <div class="doc-small pre" id="vFromAddress"></div>
+            <div class="doc-small" id="vFromContact"></div>
+            <div class="doc-small" id="vFromGstin"></div>
+          </div>
+          <div class="doc-meta">
+            <div class="doc-title" id="vTitle">QUOTATION</div>
+            <div class="doc-small">No. <input class="inline" id="docNo" maxlength="24" aria-label="Document number" /></div>
+            <div class="doc-small" id="vDate"></div>
+            <div class="doc-small" id="vValidity"></div>
+          </div>
+        </header>
+
+        <div class="doc-to">
+          <div class="doc-label">Bill to</div>
+          <div class="doc-strong" id="vToName">Client name</div>
+          <div class="doc-small pre" id="vToAddress"></div>
+          <div class="doc-small" id="vToGstin"></div>
+        </div>
+
+        <table class="items" aria-label="Line items">
+          <thead>
+            <tr><th class="num">#</th><th>Description</th><th class="num">Qty</th><th>Unit</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th><th class="no-print"></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <button class="btn btn-ghost small no-print" id="addRow" type="button">+ Add row</button>
+
+        <div class="doc-bottom">
+          <div class="doc-notes">
+            <div class="doc-label">Notes &amp; terms</div>
+            <textarea id="notes" rows="4" maxlength="600" aria-label="Notes and terms"></textarea>
+            <div class="doc-small" id="vUpi"></div>
+          </div>
+          <table class="totals" aria-label="Totals">
+            <tbody id="totals"></tbody>
+          </table>
+        </div>
+        <div class="doc-words" id="vWords"></div>
+        <div class="doc-sign">
+          <div>For <span id="vSignName">Your Business</span></div>
+          <div class="sign-line">Authorised signatory</div>
+        </div>
+        <p class="estimate-note no-print" id="estimateNote" hidden>⚠ Rows marked <span class="est">AI estimate</span> had no price in your description. Check them before sending.</p>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast no-print" id="toast" role="status"></div>
+  <footer class="no-print">Part of <a href="../../">AI Mini Apps</a> · <a href="https://github.com/ansari8110/ai-mini-apps" target="_blank" rel="noopener">Open source on GitHub</a></footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -6,9 +6,9 @@ A growing collection of small, free, open-source AI web apps for small businesse
 
 [![AI Mini Apps home page](docs/screenshots/home.jpg)](https://ai-mini-apps.pages.dev)
 
-| Business FAQ Chatbot | Review Reply Writer |
-|---|---|
-| ![Chatbot set up for a sample restaurant](docs/screenshots/faq-chatbot.jpg) | ![Review reply form with a sample three star review](docs/screenshots/review-reply.jpg) |
+| Business FAQ Chatbot | Review Reply Writer | Invoice & Quote Maker |
+|---|---|---|
+| ![Chatbot set up for a sample restaurant](docs/screenshots/faq-chatbot.jpg) | ![Review reply form with a sample three star review](docs/screenshots/review-reply.jpg) | ![GST invoice built from a plain-words job description](docs/screenshots/invoice-maker.jpg) |
 
 ## The problem it solves
 
@@ -21,6 +21,7 @@ These apps do both jobs with a free AI key, no account on this site and no month
 - **Structured AI output.** The review tool asks the model for JSON, then checks and cleans it before showing sentiment, issues and three replies.
 - **Prompt-injection rules** tell the model to ignore instructions hidden in customer messages and reviews.
 - **No server to hack or pay for.** The visitor's key stays in their browser, and a strict Content Security Policy only allows calls to Google's API.
+- **AI writes, code calculates.** In the invoice maker the AI only turns words into line items; every total, GST split and round-off is computed in integer paise, so the numbers are always right.
 - **Shareable setup.** A chatbot's business details can be shared as a link, which never includes the API key.
 
 ## Apps
@@ -29,7 +30,7 @@ These apps do both jobs with a free AI key, no account on this site and no month
 |---|---|---|
 | [Business FAQ Chatbot](apps/faq-chatbot/) | Paste a business's details and get an AI assistant that answers customer questions using only that info (English, Hindi, Hinglish). | ✅ Live |
 | [Google Review Reply Writer](apps/review-reply/) | Three ready-to-post replies to any customer review, plus sentiment and the issues raised. Handles Hinglish. | ✅ Live |
-| AI Invoice & Quote Maker | Plain-words job description to a printable GST-ready quote. | 🔜 Planned |
+| [AI Invoice & Quote Maker](apps/invoice-maker/) | Plain-words job description to an editable, GST-ready quote or tax invoice with amount in words. Print or save as PDF. | ✅ Live |
 | Social Post Generator | One offer to captions for Instagram, WhatsApp Status and Google Business. | 🔜 Planned |
 | Resume vs Job Matcher | Match score, missing keywords and a rewritten summary. | 🔜 Planned |
 

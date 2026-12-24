@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Post Generator · AI Mini Apps</title>
+  <meta name="description" content="Turn one offer or update into ready-to-post captions for Instagram, Facebook, WhatsApp Status, Google Business, LinkedIn and X, each sized for its platform." />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="./social.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../">AI Mini <span>Apps</span></a>
+    <button class="btn" id="settingsBtn" type="button">Settings</button>
+  </header>
+
+  <main class="container layout">
+    <section class="card">
+      <h1>Social Post Generator</h1>
+      <p class="muted small">Write your offer or update once. Get a post for every platform, sized to its limits, with hashtags and an image idea.</p>
+
+      <div class="samples">
+        <span class="small muted">Try:</span>
+        <button class="chip" type="button" data-sample="newyear">🎉 New Year offer</button>
+        <button class="chip" type="button" data-sample="launch">🍰 New product</button>
+        <button class="chip" type="button" data-sample="gym">💪 Gym membership</button>
+      </div>
+
+      <div class="row">
+        <div><label for="bizName">Business name</label><input id="bizName" data-save maxlength="80" /></div>
+        <div><label for="bizType">Business type &amp; city</label><input id="bizType" data-save maxlength="80" placeholder="e.g. bakery in Jaipur" /></div>
+      </div>
+
+      <label for="update">What do you want to post about?</label>
+      <textarea id="update" rows="5" maxlength="1500" placeholder="e.g. 20% off all cakes from 25 Dec to 1 Jan. Pre-order on WhatsApp."></textarea>
+
+      <div class="row">
+        <div>
+          <label for="goal">Goal</label>
+          <select id="goal">
+            <option value="offer">Promote an offer</option>
+            <option value="launch">Launch something new</option>
+            <option value="announce">Announcement / update</option>
+            <option value="festival">Festival greeting</option>
+            <option value="engage">Engage followers</option>
+          </select>
+        </div>
+        <div>
+          <label for="tone">Tone</label>
+          <select id="tone" data-save>
+            <option value="fun">Fun and friendly</option>
+            <option value="professional">Professional</option>
+            <option value="festive">Festive</option>
+            <option value="premium">Premium / classy</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="lang">Language</label>
+          <select id="lang" data-save>
+            <option value="English">English</option>
+            <option value="Hinglish">Hinglish</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </div>
+        <div>
+          <label for="cta">Call to action</label>
+          <input id="cta" data-save maxlength="120" placeholder="e.g. WhatsApp 90000 11111" />
+        </div>
+      </div>
+
+      <label>Platforms</label>
+      <div class="platforms" id="platforms"></div>
+
+      <div class="toggles">
+        <label class="check"><input type="checkbox" id="emoji" data-save checked /> Emojis</label>
+        <label class="check"><input type="checkbox" id="hashtags" data-save checked /> Hashtags</label>
+      </div>
+
+      <button class="btn btn-primary wide" id="generateBtn" type="button">Write posts</button>
+    </section>
+
+    <section class="results" id="results">
+      <div class="card empty">
+        <div class="empty-icon">📣</div>
+        <p>Your posts will appear here, one for each platform.</p>
+        <p class="small muted">Tip: posting the same offer in a format that suits each platform gets far more reach than copy-pasting one caption everywhere.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <footer>Part of <a href="../../">AI Mini Apps</a> · <a href="https://github.com/ansari8110/ai-mini-apps" target="_blank" rel="noopener">Open source on GitHub</a></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -36,9 +36,10 @@ export const APPS = [
     name: "Social Post Generator",
     icon: "📣",
     path: "./apps/social-post/",
-    description: "Turn one offer or update into ready-to-post captions for Instagram, WhatsApp Status and Google Business.",
-    tags: ["Gemini API", "Marketing"],
-    status: "planned",
+    description: "Write an offer once and get a native post for Instagram, Facebook, WhatsApp Status, Google Business, LinkedIn and X, with hashtags, photo ideas and limit checks.",
+    tags: ["Gemini API", "JSON output", "Marketing"],
+    status: "live",
+    added: "2026-12-24",
   },
   {
     slug: "resume-matcher",

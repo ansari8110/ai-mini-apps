@@ -1,6 +1,7 @@
 import { getKey, generate } from "../../assets/gemini.js";
 import { mountSettings } from "../../assets/settings.js";
 import { amountInWords } from "./words.js";
+import { computeTotals, lineAmount, localDate } from "./totals.js";
 
 const $ = (id) => document.getElementById(id);
 const BIZ_STORAGE = "aimini.invoice.business";
@@ -26,28 +27,8 @@ let docType = "quote";
 let items = []; // { description, qty, unit, rate, estimated }
 const settings = mountSettings({ onSave: (ok) => toast(ok ? "Saved. AI is ready." : "Key removed.") });
 
-// ---------- money (all maths in paise to avoid float errors) ----------
-const toPaise = (n) => Math.round((Number(n) || 0) * 100);
+// ---------- money (amounts are in paise, see totals.js) ----------
 const fmt = (paise) => inr.format(paise / 100);
-
-function computeTotals() {
-  const sub = items.reduce((s, it) => s + Math.round((Number(it.qty) || 0) * toPaise(it.rate)), 0);
-  const rate = Number($("gstRate").value);
-  const inter = $("supply").value === "inter";
-  let lines;
-  if (rate === 0) {
-    lines = [];
-  } else if (inter) {
-    lines = [[`IGST @ ${rate}%`, Math.round((sub * rate) / 100)]];
-  } else {
-    const half = Math.round((sub * rate) / 200);
-    lines = [[`CGST @ ${rate / 2}%`, half], [`SGST @ ${rate / 2}%`, half]];
-  }
-  const taxTotal = lines.reduce((s, [, v]) => s + v, 0);
-  const raw = sub + taxTotal;
-  const grand = Math.round(raw / 100) * 100; // round to nearest rupee
-  return { sub, lines, round: grand - raw, grand };
-}
 
 // ---------- render ----------
 function renderRows() {
@@ -125,9 +106,9 @@ function cellInput(item, key, type, placeholder) {
 function renderTotals() {
   items.forEach((it, i) => {
     const cell = document.querySelector(`[data-amount="${i}"]`);
-    if (cell) cell.textContent = fmt(Math.round((Number(it.qty) || 0) * toPaise(it.rate)));
+    if (cell) cell.textContent = fmt(lineAmount(it));
   });
-  const t = computeTotals();
+  const t = computeTotals(items, Number($("gstRate").value), $("supply").value === "inter");
   const rows = [["Subtotal", t.sub], ...t.lines];
   if (t.round !== 0) rows.push(["Round off", t.round]);
   const tbody = $("totals");
@@ -263,7 +244,16 @@ function loadBusiness() {
     fromPhone: "+91 90000 00000",
     fromEmail: "hello@pixelstudio.example",
   };
-  Object.entries(data).forEach(([k, v]) => { if ($(k) && typeof v === "string") $(k).value = v; });
+  Object.entries(data).forEach(([k, v]) => {
+    const el = $(k);
+    if (!el || typeof v !== "string") return;
+    // A saved GST rate that is no longer offered would leave the select blank and charge 0%.
+    if (el.tagName === "SELECT" && ![...el.options].some((o) => o.value === v)) {
+      if (k === "gstRate") toast(`${v}% GST is no longer in the list. Now set to ${el.value}%, please check.`);
+      return;
+    }
+    el.value = v;
+  });
 }
 
 function setDocType(type) {
@@ -292,7 +282,7 @@ function toast(msg) {
 
 // ---------- init ----------
 loadBusiness();
-$("docDate").value = new Date().toISOString().slice(0, 10);
+$("docDate").value = localDate();
 items = [{ description: "", qty: 1, unit: "nos", rate: "", estimated: false }];
 setDocType("quote");
 renderRows();

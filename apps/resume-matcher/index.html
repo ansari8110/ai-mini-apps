@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume vs Job Matcher · AI Mini Apps</title>
+  <meta name="description" content="Compare a resume with a job post. Get a match score, matched and missing skills, keywords to add, a rewritten summary and stronger bullet points." />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="./resume.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../">AI Mini <span>Apps</span></a>
+    <button class="btn" id="settingsBtn" type="button">Settings</button>
+  </header>
+
+  <main class="container">
+    <section class="card intro">
+      <div>
+        <h1>Resume vs Job Matcher</h1>
+        <p class="muted small">Paste your resume and the job post. See how well they match, what's missing, and get a tailored summary and bullet points before you apply.</p>
+      </div>
+      <div class="samples">
+        <span class="small muted">Try:</span>
+        <button class="chip" type="button" data-sample="frontend">Frontend developer</button>
+        <button class="chip" type="button" data-sample="fresher">Fresher, data analyst</button>
+      </div>
+    </section>
+
+    <section class="inputs">
+      <div class="card">
+        <div class="label-row">
+          <label for="resume">Your resume</label>
+          <label class="file btn btn-ghost small">Upload .txt<input type="file" id="resumeFile" accept=".txt,.md,text/plain" hidden /></label>
+        </div>
+        <textarea id="resume" rows="14" maxlength="12000" placeholder="Paste your resume text here (copy it from your PDF or Word file)."></textarea>
+        <p class="small muted counter" id="resumeCount">0 words</p>
+      </div>
+      <div class="card">
+        <label for="job">Job description</label>
+        <textarea id="job" rows="14" maxlength="12000" placeholder="Paste the full job post from LinkedIn, Naukri, Indeed…"></textarea>
+        <p class="small muted counter" id="jobCount">0 words</p>
+      </div>
+    </section>
+
+    <div class="go">
+      <button class="btn btn-primary" id="matchBtn" type="button">Check my match</button>
+      <p class="small muted">Your resume is sent only to Google's Gemini API with your own key. Nothing is stored on any server.</p>
+    </div>
+
+    <section id="results" class="results" aria-live="polite"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <footer>Part of <a href="../../">AI Mini Apps</a> · <a href="https://github.com/ansari8110/ai-mini-apps" target="_blank" rel="noopener">Open source on GitHub</a></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

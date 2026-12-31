@@ -14,6 +14,10 @@ A growing collection of small, free, open-source AI web apps for small businesse
 |---|---|
 | ![GST invoice built from a plain-words job description](docs/screenshots/invoice-maker.jpg) | ![Posts for Instagram, Facebook and WhatsApp from one New Year offer](docs/screenshots/social-post.jpg) |
 
+| Resume vs Job Matcher |
+|---|
+| ![Resume and job post side by side with a 62% match score](docs/screenshots/resume-matcher.jpg) |
+
 ## The problem it solves
 
 Small shops answer the same questions all day, leave reviews without a reply, type invoices by hand and rarely post their offers, because they have no time and no budget for software.
@@ -36,7 +40,9 @@ These apps help with all four jobs using a free AI key, no account on this site 
 | [Google Review Reply Writer](apps/review-reply/) | Three ready-to-post replies to any customer review, plus sentiment and the issues raised. Handles Hinglish. | ✅ Live |
 | [AI Invoice & Quote Maker](apps/invoice-maker/) | Plain-words job description to an editable, GST-ready quote or tax invoice with amount in words. Print or save as PDF. | ✅ Live |
 | [Social Post Generator](apps/social-post/) | One offer becomes a native post for 6 platforms, with hashtags, photo ideas, character-limit checks and one-tap WhatsApp/X sharing. | ✅ Live |
-| Resume vs Job Matcher | Match score, missing keywords and a rewritten summary. | 🔜 Planned |
+| [Resume vs Job Matcher](apps/resume-matcher/) | Match score, matched and missing skills (required vs nice-to-have), ATS keywords, a tailored summary, stronger bullets and likely interview questions. | ✅ Live |
+| Link-in-Bio Page Maker | Shareable link-in-bio page for local shops with WhatsApp, Maps, menu and review buttons. | 🔜 Planned |
+| Meeting Notes to Action Items | Transcript to decisions, owners and deadlines, ready for WhatsApp or email. | 🔜 Planned |
 
 New apps are added every few days.
 
@@ -59,7 +65,7 @@ assets/style.css    Shared design system
 assets/gemini.js    Shared Gemini API helper (key storage, model list, generate, JSON mode)
 assets/settings.js  Shared Settings dialog (API key + model picker)
 apps/<slug>/        One folder per app
-tests/              Tests for the invoice maths (Node, no install needed)
+tests/              Tests for the invoice maths and resume-match parsing (Node, no install needed)
 _headers            Cloudflare Pages security headers
 ```
 

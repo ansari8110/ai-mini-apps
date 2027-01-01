@@ -4,13 +4,16 @@
 
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 const KEY_STORAGE = "aimini.gemini.key";
-const MODEL_STORAGE = "aimini.gemini.model";
+const MODEL_STORAGE = "aimini.gemini.model"; // picked by the visitor in Settings
+const AUTO_STORAGE = "aimini.gemini.auto"; // last model that worked on "Auto"
+const MAX_AUTO_TRIES = 4;
 
 export function getKey() {
   return localStorage.getItem(KEY_STORAGE) || "";
 }
 
 export function setKey(key) {
+  if (key.trim() !== getKey()) localStorage.removeItem(AUTO_STORAGE); // keys can have different models
   if (key) localStorage.setItem(KEY_STORAGE, key.trim());
   else localStorage.removeItem(KEY_STORAGE);
 }
@@ -38,7 +41,7 @@ async function request(path, options = {}) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg = data?.error?.message || `Request failed (${res.status})`;
-    throw new Error(msg);
+    throw Object.assign(new Error(msg), { status: res.status });
   }
   return data;
 }
@@ -55,25 +58,44 @@ export async function listModels() {
   return models;
 }
 
+// Google retires models over time and answers 404 for them, sometimes while they
+// are still listed. When that happens, move on to the next model in the list.
+async function requestWithModel(body) {
+  const call = (model) => request(`models/${encodeURIComponent(model)}:generateContent`, { method: "POST", body });
+  const saved = getModel() || localStorage.getItem(AUTO_STORAGE);
+  if (saved) {
+    try {
+      return await call(saved);
+    } catch (err) {
+      if (err.status !== 404) throw err;
+      setModel("");
+      localStorage.removeItem(AUTO_STORAGE);
+    }
+  }
+  const models = (await listModels()).filter((m) => m.id !== saved).slice(0, MAX_AUTO_TRIES);
+  let lastError = new Error("No text models are available for this API key.");
+  for (const { id } of models) {
+    try {
+      const data = await call(id);
+      localStorage.setItem(AUTO_STORAGE, id);
+      return data;
+    } catch (err) {
+      if (err.status !== 404) throw err;
+      lastError = err;
+    }
+  }
+  throw lastError;
+}
+
 // history: [{ role: "user" | "model", text: string }]
 // json: true asks the model to return a JSON document (parse it yourself).
 export async function generate({ system, history, temperature = 0.4, json = false }) {
-  let model = getModel();
-  if (!model) {
-    const models = await listModels();
-    if (!models.length) throw new Error("No text models are available for this API key.");
-    model = models[0].id;
-    setModel(model);
-  }
   const body = {
     contents: history.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
     generationConfig: { temperature, ...(json ? { responseMimeType: "application/json" } : {}) },
   };
   if (system) body.systemInstruction = { parts: [{ text: system }] };
-  const data = await request(`models/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST",
-    body: JSON.stringify(body),
-  });
+  const data = await requestWithModel(JSON.stringify(body));
   const parts = data?.candidates?.[0]?.content?.parts || [];
   const text = parts.map((p) => p.text || "").join("").trim();
   if (!text) {

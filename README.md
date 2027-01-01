@@ -30,6 +30,7 @@ These apps help with all four jobs using a free AI key, no account on this site 
 - **Prompt-injection rules** tell the model to ignore instructions hidden in customer messages and reviews.
 - **No server to hack or pay for.** The visitor's key stays in their browser, and a strict Content Security Policy only allows calls to Google's API.
 - **AI writes, code calculates.** In the invoice maker the AI only turns words into line items; every total, GST split and round-off is computed in integer paise, and the maths is covered by tests.
+- **Keeps working when Google retires a model.** If the saved model is gone, the shared helper moves to the next one available for that key.
 - **Shareable setup.** A chatbot's business details can be shared as a link, which never includes the API key.
 
 ## Apps
@@ -65,7 +66,7 @@ assets/style.css    Shared design system
 assets/gemini.js    Shared Gemini API helper (key storage, model list, generate, JSON mode)
 assets/settings.js  Shared Settings dialog (API key + model picker)
 apps/<slug>/        One folder per app
-tests/              Tests for the invoice maths and resume-match parsing (Node, no install needed)
+tests/              Tests for the Gemini helper, invoice maths and resume-match parsing (Node, no install needed)
 _headers            Cloudflare Pages security headers
 ```
 
